@@ -76,7 +76,7 @@ constexpr const T &derivative(const tangent<T> &x)
 }
 
 template<typename T>
-constexpr T derivative(tangent<T> &&x)
+constexpr decltype(auto) derivative(tangent<T> &&x)
 {
     return std::move(x.d);
 }
