@@ -203,6 +203,24 @@ fn tangent<T> max(tangent<T> a, tangent<T> b)
 }
 
 template<typename T>
+fn tangent<T> max(T a, tangent<T> b) { return max(tangent<T> { a }, b); }
+
+template<typename T>
+fn tangent<T> max(tangent<T> a, T b) { return max(a, tangent<T> { b }); }
+
+template<typename T>
+fn tangent<T> max(arithmetic auto a, tangent<T> b)
+{
+    return max(tangent<T> { a }, b);
+}
+
+template<typename T>
+fn tangent<T> max(tangent<T> a, arithmetic auto b)
+{
+    return max(a, tangent<T> { b });
+}
+
+template<typename T>
 fn tangent<T> fmax(tangent<T> a, tangent<T> b)
 {
     using std::fmax;
@@ -224,6 +242,24 @@ fn tangent<T> fmax(tangent<T> a, tangent<T> b)
             return { a.v, fmax(a.d, b.d) };
         }
     }
+}
+
+template<typename T>
+fn tangent<T> fmax(T a, tangent<T> b) { return fmax(tangent<T> { a }, b); }
+
+template<typename T>
+fn tangent<T> fmax(tangent<T> a, T b) { return fmax(a, tangent<T> { b }); }
+
+template<typename T>
+fn tangent<T> fmax(arithmetic auto a, tangent<T> b)
+{
+    return fmax(tangent<T> { a }, b);
+}
+
+template<typename T>
+fn tangent<T> fmax(tangent<T> a, arithmetic auto b)
+{
+    return fmax(a, tangent<T> { b });
 }
 
 template<typename T>
@@ -251,6 +287,24 @@ fn tangent<T> min(tangent<T> a, tangent<T> b)
 }
 
 template<typename T>
+fn tangent<T> min(T a, tangent<T> b) { return min(tangent<T> { a }, b); }
+
+template<typename T>
+fn tangent<T> min(tangent<T> a, T b) { return min(a, tangent<T> { b }); }
+
+template<typename T>
+fn tangent<T> min(arithmetic auto a, tangent<T> b)
+{
+    return min(tangent<T> { a }, b);
+}
+
+template<typename T>
+fn tangent<T> min(tangent<T> a, arithmetic auto b)
+{
+    return min(a, tangent<T> { b });
+}
+
+template<typename T>
 fn tangent<T> fmin(tangent<T> a, tangent<T> b)
 {
     using std::fmin;
@@ -272,6 +326,24 @@ fn tangent<T> fmin(tangent<T> a, tangent<T> b)
             return { b.v, fmin(a.d, b.d) };
         }
     }
+}
+
+template<typename T>
+fn tangent<T> fmin(T a, tangent<T> b) { return fmin(tangent<T> { a }, b); }
+
+template<typename T>
+fn tangent<T> fmin(tangent<T> a, T b) { return fmin(a, tangent<T> { b }); }
+
+template<typename T>
+fn tangent<T> fmin(arithmetic auto a, tangent<T> b)
+{
+    return fmin(tangent<T> { a }, b);
+}
+
+template<typename T>
+fn tangent<T> fmin(tangent<T> a, arithmetic auto b)
+{
+    return fmin(a, tangent<T> { b });
 }
 
 template<typename T>
